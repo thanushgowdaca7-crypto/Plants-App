@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Garden Explorer - VanaVaidya</title>
+    <link rel="stylesheet" href="explore.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Persistent Header & Search -->
+        <header class="explore-header">
+            <h1 class="page-title">Garden Explorer</h1>
+            
+            <div class="search-container">
+                <div class="search-box" id="searchBox">
+                    <span class="material-icons-round search-icon">search</span>
+                    <input type="text" id="searchInput" placeholder="Search by plant name, condition, ingredient..." autocomplete="off">
+                    <button class="btn-voice" aria-label="Voice Search" id="voiceSearchBtn">
+                        <span class="material-icons-round">mic</span>
+                    </button>
+                    <!-- Close button shown when text exists -->
+                    <button class="btn-clear hidden" id="clearSearchBtn">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+                
+                <!-- Autocomplete Dropdown -->
+                <div class="autocomplete-dropdown hidden" id="autocompleteBox">
+                    <div class="search-group">
+                        <h5>Recent Searches</h5>
+                        <ul>
+                            <li><span class="material-icons-round">history</span> Ashwagandha</li>
+                            <li><span class="material-icons-round">history</span> Digestion remedies</li>
+                        </ul>
+                    </div>
+                    <div class="search-group">
+                        <h5>Trending <span class="material-icons-round trending">trending_up</span></h5>
+                        <ul class="trending-list">
+                            <li><span class="tag">#Immunity</span></li>
+                            <li><span class="tag">#SkinCare</span></li>
+                            <li><span class="tag">#Triphala</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Controls Bar -->
+            <div class="controls-bar">
+                <button id="filterBtn" class="control-btn filter-toggle">
+                    <span class="material-icons-round">tune</span> Filters <span class="badge hidden" id="filterCount">0</span>
+                </button>
+                <div class="view-toggles">
+                    <button class="view-btn active" data-view="grid" title="Grid View"><span class="material-icons-round">grid_view</span></button>
+                    <button class="view-btn" data-view="list" title="List View"><span class="material-icons-round">view_agenda</span></button>
+                    <button class="view-btn" data-view="walk" title="Garden Walk"><span class="material-icons-round">park</span></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Collapsible Filter Panel -->
+        <aside class="filter-panel" id="filterPanel">
+            <div class="filter-header">
+                <h3>Filters</h3>
+                <button class="btn-text" id="clearFilters">Clear All</button>
+            </div>
+            
+            <div class="filter-scroll">
+                <!-- Research Backed Toggle -->
+                <div class="filter-group toggle-group">
+                    <div class="toggle-text">
+                        <strong>Evidence-Based Only</strong>
+                        <span>Show plants with clinical research</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="researchToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <h4>AYUSH System</h4>
+                    <div class="chip-container group-system">
+                        <button class="chip">Ayurveda</button>
+                        <button class="chip">Yoga & Naturopathy</button>
+                        <button class="chip">Unani</button>
+                        <button class="chip">Siddha</button>
+                        <button class="chip">Homeopathy</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h4>Body System</h4>
+                    <div class="chip-container group-body">
+                        <button class="chip">Digestive</button>
+                        <button class="chip">Respiratory</button>
+                        <button class="chip">Skin</button>
+                        <button class="chip">Neurological</button>
+                        <button class="chip">Immunity</button>
+                        <button class="chip">Reproductive</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Plant Part Used</h4>
+                    <div class="chip-container group-part">
+                        <button class="chip">Leaf</button>
+                        <button class="chip">Root</button>
+                        <button class="chip">Bark</button>
+                        <button class="chip">Seed</button>
+                        <button class="chip">Flower</button>
+                        <button class="chip">Fruit</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Region</h4>
+                    <div class="select-wrapper">
+                        <select id="regionSelect">
+                            <option value="all">All Regions</option>
+                            <option value="himalayan">Himalayan</option>
+                            <option value="western_ghats">Western Ghats</option>
+                            <option value="deccan">Deccan Plateau</option>
+                            <option value="northeast">North-East</option>
+                            <option value="coastal">Coastal</option>
+                        </select>
+                        <span class="material-icons-round arr">expand_more</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-footer">
+                <button class="btn-primary" id="applyFilters">Apply Filters</button>
+            </div>
+        </aside>
+        
+        <!-- Overlay for when filter panel is open -->
+        <div class="overlay" id="pageOverlay"></div>
+
+        <!-- Main Content Area -->
+        <main class="explore-main">
+            
+            <!-- Dynamic Results Container -->
+            <!-- Classes it can have: view-grid, view-list, view-walk -->
+            <div id="resultsContainer" class="results-container view-grid">
+                <!-- Cards will be injected by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-illustration">
+                    <span class="material-icons-round">eco</span>
+                    <span class="material-icons-round">search_off</span>
+                </div>
+                <h3>No plants found</h3>
+                <p>We couldn't find any medicinal plants matching your current filters.</p>
+                <button class="btn-secondary" id="btnResetFilters">Try broader filters</button>
+            </div>
+            
+            <div class="bottom-spacer"></div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <span class="material-icons-round">home</span>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item active">
+                <span class="material-icons-round">explore</span>
+                <span>Explore</span>
+            </a>
+            <a href="ar.html" class="nav-item fab-wrapper">
+                <div class="fab">
+                    <span class="material-icons-round">center_focus_strong</span>
+                </div>
+                <span class="fab-label">AR Scan</span>
+            </a>
+            <a href="journal.html" class="nav-item">
+                <span class="material-icons-round">book</span>
+                <span>Journal</span>
+            </a>
+            <a href="system.html" class="nav-item">
+                <span class="material-icons-round">school</span>
+                <span>Learn</span>
+            </a>
+        </nav>
+        
+    </div>
+    
+    <script src="explore.js"></script>
+</body>
+</html>

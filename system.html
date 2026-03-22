@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AYUSH System - VanaVaidya</title>
+    <link rel="stylesheet" href="system.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header with Back Button -->
+        <header class="sys-header" id="sysHeader">
+            <button class="btn-icon" onclick="window.history.back()" aria-label="Go Back">
+                <span class="material-icons-round">arrow_back</span>
+            </button>
+            <div class="header-actions">
+                <button class="btn-icon"><span class="material-icons-round">bookmark_border</span></button>
+                <button class="btn-icon"><span class="material-icons-round">share</span></button>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Content -->
+        <main class="system-main" id="systemMain">
+            
+            <!-- Hero Section -->
+            <section class="hero-section" id="heroSection">
+                <div class="hero-bg" id="heroBg"></div>
+                
+                <div class="hero-content">
+                    <span class="system-label">AYUSH Tradition</span>
+                    <h1 class="system-title" id="sysTitle">Ayurveda</h1>
+                    <p class="philosophy" id="sysPhilosophy">"Balance of Vata, Pitta, Kapha — the three doshas"</p>
+                    
+                    <div class="quick-stats">
+                        <div class="stat">
+                            <span class="material-icons-round">location_on</span>
+                            <div class="stat-text">
+                                <small>Origin</small>
+                                <strong id="sysOrigin">Indian Subcontinent</strong>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <span class="material-icons-round">menu_book</span>
+                            <div class="stat-text">
+                                <small>Core Text</small>
+                                <strong id="sysText">Charaka Samhita</strong>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <span class="material-icons-round">group</span>
+                            <div class="stat-text">
+                                <small>Practitioners</small>
+                                <strong id="sysPop">~400,000 in India</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. Core Principles -->
+            <section class="content-section fade-in">
+                <div class="section-top">
+                    <h2 class="section-title">Core Principles</h2>
+                </div>
+                <div class="principles-grid" id="principlesGrid">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+
+            <!-- 2. Key Herbs Scroll -->
+            <section class="content-section full-width fade-in">
+                <div class="section-top padded">
+                    <h2 class="section-title">Key Medicinal Plants</h2>
+                    <a href="explore.html" class="view-all">View Database <span class="material-icons-round">arrow_forward</span></a>
+                </div>
+                <div class="herbs-scroll" id="herbsScroll">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+
+            <!-- 3. Classical Formulations -->
+            <section class="content-section fade-in">
+                <div class="section-top" style="display: flex; justify-content: space-between; align-items: baseline;">
+                    <h2 class="section-title">Classical Formulations</h2>
+                    <a href="formulation.html" style="font-size: 0.9rem; font-weight: 600; color: var(--clr-primary); text-decoration: none;">View Library <span class="material-icons-round" style="font-size: 1rem; vertical-align: middle;">arrow_forward</span></a>
+                </div>
+                <div class="formulas-list" id="formulasList">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+
+            <!-- 5. Scriptures & References -->
+            <section class="content-section fade-in">
+                <div class="section-top">
+                    <h2 class="section-title">Scriptures & References</h2>
+                </div>
+                <div class="scriptures-accordion" id="scripturesAccordion">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+
+            <!-- 4. Practitioner Map Integration -->
+            <section class="content-section fade-in">
+                <div class="section-top">
+                    <h2 class="section-title">Find a Practitioner</h2>
+                </div>
+                <div class="map-placeholder" id="mapContainer">
+                    <div class="map-overlay" id="mapOverlay">
+                        <span class="material-icons-round location-pulse">location_on</span>
+                        <h3>Locate Clinics Near You</h3>
+                        <p>Find certified <span id="mapContext">Ayurvedic</span> hospitals, dispensaries, and registered practitioners in your area.</p>
+                        <button class="btn-primary" id="btnSearchMap">Search Nearby</button>
+                    </div>
+                    <iframe id="mapFrame" width="100%" height="100%" frameborder="0" style="border:0; display:none; position:absolute; top:0; left:0; z-index:5;" allowfullscreen="" loading="lazy"></iframe>
+                    <button class="btn-icon close-map-btn" id="btnCloseMap" aria-label="Close Map" style="display:none; position:absolute; top:12px; right:12px; background:var(--clr-surface); color:var(--clr-text-main); box-shadow:var(--shadow-md); z-index:10;">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 6. Related Learning Modules -->
+            <section class="content-section full-width fade-in">
+                <div class="section-top padded">
+                    <h2 class="section-title">Continue Learning</h2>
+                </div>
+                <div class="modules-scroll" id="modulesScroll">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+
+            <div class="bottom-spacer"></div>
+        </main>
+        
+    </div>
+    <script src="system.js"></script>
+</body>
+</html>

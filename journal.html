@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Herbal Journal - VanaVaidya</title>
+    <link rel="stylesheet" href="home.css"> <!-- Fallback for bottom nav, global vars -->
+    <link rel="stylesheet" href="journal.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="j-header">
+            <div class="jh-top">
+                <div>
+                    <h1 class="j-title">My Herbal Journal</h1>
+                    <p class="j-count" id="entryCountLabel">12 Entries</p>
+                </div>
+                <div class="jh-actions">
+                    <button class="btn-icon" aria-label="Export PDF/CSV" title="Export Journal">
+                        <span class="material-icons-round">file_download</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search & Filters -->
+            <div class="j-search-bar">
+                <span class="material-icons-round">search</span>
+                <input type="text" id="jSearchInput" placeholder="Search entries, tags, systems...">
+                <button class="btn-filter" id="btnFilterMenu">
+                    <span class="material-icons-round">tune</span>
+                </button>
+            </div>
+            
+            <!-- Filter Pills (Hidden by default) -->
+            <div class="filter-pills" id="filterPills">
+                <span class="pill active">All</span>
+                <span class="pill">Ayurveda</span>
+                <span class="pill">Skin</span>
+                <span class="pill">Recent</span>
+            </div>
+        </header>
+
+        <main class="j-main">
+            <!-- Collections Section -->
+            <section class="collections-section">
+                <h3 class="sect-title">Collections</h3>
+                <div class="horizontal-scroll" id="collectionsScroll">
+                    <!-- Standard Folder -->
+                    <div class="folder-card" data-folder="immunity">
+                        <div class="fc-icon"><span class="material-icons-round">shield</span></div>
+                        <h4>Immunity Boosters</h4>
+                        <p>5 Plants</p>
+                    </div>
+                    <!-- User Folder -->
+                    <div class="folder-card user-folder" data-folder="mother">
+                        <div class="fc-icon"><span class="material-icons-round">folder_special</span></div>
+                        <h4>Mom's Arthritis</h4>
+                        <p>3 Plants</p>
+                    </div>
+                    <!-- User Folder -->
+                    <div class="folder-card user-folder" data-folder="skin">
+                        <div class="fc-icon"><span class="material-icons-round">face_retouching_natural</span></div>
+                        <h4>Skin Routine</h4>
+                        <p>4 Plants</p>
+                    </div>
+                    <!-- Add Folder -->
+                    <div class="folder-card add-folder">
+                        <div class="fc-icon"><span class="material-icons-round">create_new_folder</span></div>
+                        <h4>New Collection</h4>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Entries Timeline -->
+            <section class="entries-section">
+                <h3 class="sect-title">Timeline</h3>
+                
+                <!-- Empty State -->
+                <div class="empty-state hidden" id="emptyState">
+                    <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e736?w=400&q=80" alt="Empty Journal" class="empty-img">
+                    <h4>Your Journal is Empty</h4>
+                    <p>Start your healing journey by searching for a plant and adding your first medicinal note.</p>
+                </div>
+                
+                <!-- Entry List -->
+                <div class="entry-list" id="entryList">
+                    <!-- Injected dynamically via journal.js -->
+                </div>
+            </section>
+            
+            <!-- Bottom spacing -->
+            <div class="bot-space"></div>
+        </main>
+
+        <!-- Quick Add FAB -->
+        <button class="fab-quick-add" id="fabAdd">
+            <span class="material-icons-round">post_add</span>
+        </button>
+
+        <!-- Bottom Sheet (Quick Add Form) -->
+        <div class="bottom-sheet-overlay" id="sheetOverlay"></div>
+        <div class="bottom-sheet" id="addSheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+                <h3>New Journal Entry</h3>
+                <button class="btn-icon" id="btnCloseSheet"><span class="material-icons-round">close</span></button>
+            </div>
+            <div class="sheet-content">
+                <!-- Plant Search (Mock) -->
+                <div class="form-group relative">
+                    <label>Select Plant</label>
+                    <input type="text" placeholder="Start typing a plant name..." id="plantSelectInput" value="Holy Basil (Tulsi)">
+                    <span class="material-icons-round trailing-icon">arrow_drop_down</span>
+                </div>
+                
+                <!-- Wellness Tags -->
+                <div class="form-group">
+                    <label>Wellness Tags</label>
+                    <div class="wellness-tags">
+                        <span class="w-tag active">Calm</span>
+                        <span class="w-tag">Energy</span>
+                        <span class="w-tag">Relief</span>
+                        <span class="w-tag">Curiosity</span>
+                        <span class="w-tag">Digestion</span>
+                    </div>
+                </div>
+                
+                <!-- Note Body Text & Voice -->
+                <div class="form-group relative">
+                    <label>Personal Note</label>
+                    <textarea rows="4" placeholder="How did you use this plant today? What were the effects?"></textarea>
+                    <button class="voice-note-btn"><span class="material-icons-round">mic</span></button>
+                </div>
+                
+                <!-- Media Attachment -->
+                <div class="form-group attach-row">
+                    <button class="btn-attach"><span class="material-icons-round">add_a_photo</span> Photo</button>
+                    <button class="btn-attach"><span class="material-icons-round">attach_file</span> Report</button>
+                </div>
+                
+                <!-- Submit -->
+                <button class="btn-primary-action w-100" id="btnSaveEntry">Save to Journal</button>
+            </div>
+        </div>
+
+        <!-- Sticky Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <span class="material-icons-round">home</span>
+                <span>Home</span>
+            </a>
+            <a href="explore.html" class="nav-item">
+                <span class="material-icons-round">explore</span>
+                <span>Explore</span>
+            </a>
+            <a href="ar.html" class="nav-item fab-wrapper">
+                <div class="fab">
+                    <span class="material-icons-round">center_focus_strong</span>
+                </div>
+                <span class="fab-label">AR Scan</span>
+            </a>
+            <a href="journal.html" class="nav-item active">
+                <span class="material-icons-round">book</span>
+                <span>Journal</span>
+            </a>
+            <a href="system.html" class="nav-item">
+                <span class="material-icons-round">school</span>
+                <span>Learn</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Drag & Drop Polyfill / Helpers -->
+    <script src="journal.js"></script>
+</body>
+</html>

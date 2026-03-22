@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ashwagandha - VanaVaidya</title>
+    <link rel="stylesheet" href="plant.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <!-- Three.js (For 3D Viewer Placeholder) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Safety Banner Overlay -->
+        <div class="safety-banner" id="safetyBanner">
+            <div class="safety-content">
+                <span class="material-icons-round">warning_amber</span>
+                <p><strong>Contraindication:</strong> Not recommended during early pregnancy. Consult an AYUSH practitioner.</p>
+            </div>
+            <button class="close-banner" onclick="document.getElementById('safetyBanner').style.display='none'">
+                <span class="material-icons-round">close</span>
+            </button>
+        </div>
+
+        <!-- 3D Hero Section -->
+        <section class="hero-3d">
+            <button class="btn-back" onclick="window.location.href='home.html'" aria-label="Go Back">
+                <span class="material-icons-round">arrow_back</span>
+            </button>
+            <button class="btn-ar" aria-label="View in AR">
+                <span class="material-icons-round">view_in_ar</span>
+            </button>
+
+            <!-- 3D Canvas Container -->
+            <div id="canvas-container" class="canvas-container"></div>
+            
+            <div class="gesture-hint">
+                <span class="material-icons-round">360</span> Drag to rotate 3D view
+            </div>
+            
+            <div class="hero-info">
+                <div class="header-content">
+                    <div class="titles">
+                        <h1>Ashwagandha</h1>
+                        <h2 class="ayush-name">अश्वगंधा (Ayur) · Amukkara (Siddha) · Asgandh (Unani)</h2>
+                        <h3 class="scientific-name">Withania somnifera</h3>
+                    </div>
+                    <div class="badges">
+                        <span class="badge badge-family">Solanaceae</span>
+                        <span class="badge badge-iucn">IUCN: Least Concern</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sticky Tabs Navigation -->
+        <nav class="sticky-tabs" id="tabNav">
+            <div class="tabs-scroll">
+                <button class="tab-btn active" data-tab="overview">Overview</button>
+                <button class="tab-btn" data-tab="medicinal">Medicinal Uses</button>
+                <button class="tab-btn" data-tab="prep">Preparations</button>
+                <button class="tab-btn" data-tab="science">Science</button>
+                <button class="tab-btn" data-tab="gallery">Gallery</button>
+            </div>
+        </nav>
+
+        <!-- Dynamic Content Sections -->
+        <main class="content-sections">
+            
+            <!-- OVERVIEW TAB -->
+            <section id="tab-overview" class="tab-content active">
+                <div class="section-block">
+                    <h4>Botanical Description</h4>
+                    <p>A perennial shrub growing to 1.5 meters tall with small green flowers and orange-red berries. The prominent feature is its robust, tuberous root system which is the primary source of its medicinal properties. The name 'Ashwagandha' roughly translates to 'smell of the horse', referring to both its unique odor and its reputed ability to increase strength.</p>
+                </div>
+                <div class="section-block">
+                    <h4>Native Region & Habitat</h4>
+                    <p>Primarily native to the dry regions of India, Northern Africa, and the Middle East. It thrives well in sandy loam or light red soils with good drainage, under dry and subtropical conditions.</p>
+                </div>
+                <div class="section-block parts-used">
+                    <h4>Primary Parts Used</h4>
+                    <div class="tags">
+                        <span class="tag tag-primary">Roots (Primary)</span>
+                        <span class="tag">Leaves</span>
+                        <span class="tag">Berries</span>
+                        <span class="tag">Seeds</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MEDICINAL USES TAB -->
+            <section id="tab-medicinal" class="tab-content">
+                <div class="section-block">
+                    <h4>Conditions Treated</h4>
+                    <ul class="benefit-list">
+                        <li>
+                            <div class="b-icon"><span class="material-icons-round">psychology</span></div>
+                            <div class="b-text">
+                                <strong>Anxiety & Chronic Stress</strong>
+                                <span>Acts as a premier adaptogen, regulating the body's stress response.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="b-icon"><span class="material-icons-round">bedtime</span></div>
+                            <div class="b-text">
+                                <strong>Insomnia</strong>
+                                <span>Promotes restful sleep (Somnifera translates to 'sleep-inducing').</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="b-icon"><span class="material-icons-round">fitness_center</span></div>
+                            <div class="b-text">
+                                <strong>Muscle Weakness & Fatigue</strong>
+                                <span>Enhances stamina, strength, and overall vitality.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="section-block classical-ref">
+                    <h4>Classical References</h4>
+                    <blockquote class="shloka">
+                        "Balya, Vrushya, Rasayana" <br>
+                        <span>(Promotes strength, vitality, and longevity as a rejuvenative).</span>
+                        <cite>— Charaka Samhita, Chikitsa Sthana</cite>
+                    </blockquote>
+                </div>
+            </section>
+
+            <!-- PREPARATIONS TAB -->
+            <section id="tab-prep" class="tab-content">
+                <div class="prep-cards">
+                    <div class="prep-card">
+                        <div class="card-header">
+                            <span class="material-icons-round">blender</span>
+                            <h5>Churna (Powder)</h5>
+                        </div>
+                        <p>Dried and cleaned roots ground into a fine, versatile powder.</p>
+                        <div class="dosage-box">
+                            <strong>Dosage:</strong> 3-6 grams daily, traditionally administered with warm milk and ghee before bedtime.
+                        </div>
+                    </div>
+                    
+                    <div class="prep-card">
+                        <div class="card-header">
+                            <span class="material-icons-round">emoji_food_beverage</span>
+                            <h5>Kwath (Decoction)</h5>
+                        </div>
+                        <p>Coarse root powder boiled vigorously in water until the liquid is reduced to one-fourth of its original volume.</p>
+                        <div class="dosage-box">
+                            <strong>Dosage:</strong> 15-30 ml twice a day on an empty stomach.
+                        </div>
+                    </div>
+
+                    <div class="prep-card">
+                        <div class="card-header">
+                            <span class="material-icons-round">medication_liquid</span>
+                            <h5>Arishta (Fermented Liquid)</h5>
+                        </div>
+                        <p>Ashwagandharishta is a naturally fermented liquid preparation offering better absorption and a longer shelf life.</p>
+                        <div class="dosage-box">
+                            <strong>Dosage:</strong> 15-20 ml mixed with an equal quantity of water after meals.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCIENCE TAB -->
+            <section id="tab-science" class="tab-content">
+                <div class="section-block">
+                    <h4>Active Phytochemicals</h4>
+                    <table class="science-table">
+                        <thead>
+                            <tr>
+                                <th>Compound</th>
+                                <th>Primary Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Withanolides</strong><br><span class="sci-sub">Withaferin A, Withanolide D</span></td>
+                                <td>Adaptogenic, Anti-inflammatory, Anti-tumor</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Alkaloids</strong><br><span class="sci-sub">Somniferin, Tropine</span></td>
+                                <td>Sedative, Nervine relaxant</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sitoindosides</strong><br><span class="sci-sub">VII to X</span></td>
+                                <td>Anti-stress, Antioxidant, Immune modulation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="section-block clinical-trials">
+                    <h4>Clinical Trials & Research</h4>
+                    <a href="#" class="trial-link">
+                        <div class="tl-content">
+                            <strong>Efficacy of Ashwagandha in reducing anxiety</strong>
+                            <span>A double-blind, randomized, placebo-controlled study (2019)</span>
+                        </div>
+                        <span class="material-icons-round">open_in_new</span>
+                    </a>
+                    <a href="#" class="trial-link">
+                        <div class="tl-content">
+                            <strong>Impact on Muscle Strength and Recovery</strong>
+                            <span>Journal of the International Society of Sports Nutrition (2015)</span>
+                        </div>
+                        <span class="material-icons-round">open_in_new</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- GALLERY TAB -->
+            <section id="tab-gallery" class="tab-content">
+                <div class="photo-grid" id="galleryGrid">
+                    <!-- Images will be dynamically injected here -->
+                </div>
+            </section>
+
+            <div class="bottom-spacer"></div>
+        </main>
+
+        <!-- Fixed Bottom Action Bar -->
+        <footer class="action-bar">
+            <div class="disclaimer">
+                <span class="material-icons-round tiny">info</span>
+                <a href="#">Always consult a practitioner before starting any regimen.</a>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-icon" id="saveBtn" aria-label="Save to Journal">
+                    <span class="material-icons-round">bookmark_border</span>
+                </button>
+                <button class="btn-icon" aria-label="Share">
+                    <span class="material-icons-round">share</span>
+                </button>
+                <button class="btn-primary-action" onclick="window.location.href='ar.html'">
+                    <span class="material-icons-round">center_focus_strong</span>
+                    AR Identify
+                </button>
+            </div>
+        </footer>
+    </div>
+    <script src="plantData.js"></script>
+    <script src="plant.js"></script>
+</body>
+</html>

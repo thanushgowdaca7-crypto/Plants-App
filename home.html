@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VanaVaidya Dashboard</title>
+    <link rel="stylesheet" href="home.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Background organic shape -->
+        <div class="bg-shape"></div>
+
+        <!-- Sticky Header -->
+        <header class="top-bar">
+            <div class="user-greeting">
+            <div class="user-greeting">
+                <a href="profile.html"><img id="homeUserAvatar" src="https://ui-avatars.com/api/?name=Aarav&background=2d4a22&color=fff&rounded=true&bold=true" alt="Profile" class="avatar"></a>
+                <div class="greeting-text">
+                    <span class="greeting-time" id="greetingTime">Good morning,</span>
+                    <span class="user-name" id="homeUserName">Aarav</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn" id="searchBtn" aria-label="Search">
+                    <span class="material-icons-round">search</span>
+                </button>
+                <button class="action-btn notification" aria-label="Notifications">
+                    <span class="material-icons-round">notifications_none</span>
+                    <span class="badge"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Content -->
+        <main class="dashboard-content">
+            
+            <!-- Hero Card: Today's Highlight -->
+            <section class="hero-section">
+                <div class="hero-card ashwagandha-bg">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <span class="system-badge badge-ayurveda">Ayurveda</span>
+                        <h2 class="hero-title">Ashwagandha</h2>
+                        <p class="botanical-name">Withania somnifera</p>
+                        <p class="benefit"><span class="material-icons-round icon-small">spa</span> Stress relief & vitality</p>
+                        <button class="btn-read" onclick="window.location.href='plant.html'">Explore Plant</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AYUSH System Filter Tabs -->
+            <section class="ayush-filters">
+                <div class="filter-scroll" id="filterTabs">
+                    <button class="filter-tab active" data-filter="All">All</button>
+                    <button class="filter-tab" data-filter="Ayurveda">Ayurveda</button>
+                    <button class="filter-tab" data-filter="Yoga">Yoga</button>
+                    <button class="filter-tab" data-filter="Unani">Unani</button>
+                    <button class="filter-tab" data-filter="Siddha">Siddha</button>
+                    <button class="filter-tab" data-filter="Homeopathy">Homeopathy</button>
+                </div>
+            </section>
+
+            <!-- Featured Plants Horizontal Scroll -->
+            <section class="section-container offset-section">
+                <div class="section-header">
+                    <h3 class="section-title">Featured Plants</h3>
+                    <a href="#" class="view-all">See All</a>
+                </div>
+                <div class="horizontal-scroll" id="plantsGrid">
+                    <!-- Cards injected via JS -->
+                </div>
+            </section>
+
+            <!-- AYUSH Traditions Direct Links -->
+            <section class="section-container traditions">
+                <div class="section-header">
+                    <h3 class="section-title">Explore Traditions</h3>
+                </div>
+                <div class="regions-grid" style="grid-template-columns: repeat(5, 140px); overflow-x: auto; padding: 4px 24px 24px 24px; margin: 0 -24px; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none;">
+                    <a href="system.html?sys=ayurveda" class="region-card" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.6), transparent), url('images/explore-ayurveda.jpg'); scroll-snap-align: start; text-decoration: none; display: flex; align-items: flex-end; padding: 12px; background-size: cover; background-position: center;"><span>Ayurveda</span></a>
+                    <a href="system.html?sys=siddha" class="region-card" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.6), transparent), url('images/explore-siddha.png'); scroll-snap-align: start; text-decoration: none; display: flex; align-items: flex-end; padding: 12px; background-size: cover; background-position: center;"><span>Siddha</span></a>
+                    <a href="system.html?sys=unani" class="region-card" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.6), transparent), url('images/explore-unani.png'); scroll-snap-align: start; text-decoration: none; display: flex; align-items: flex-end; padding: 12px; background-size: cover; background-position: center;"><span>Unani</span></a>
+                    <a href="system.html?sys=homeopathy" class="region-card" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.6), transparent), url('images/explore-homeopathy.jpg'); scroll-snap-align: start; text-decoration: none; display: flex; align-items: flex-end; padding: 12px; background-size: cover; background-position: center;"><span>Homoeopathy</span></a>
+                    <a href="system.html?sys=yoga" class="region-card" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.6), transparent), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=200&q=80'); scroll-snap-align: start; text-decoration: none; display: flex; align-items: flex-end; padding: 12px; background-size: cover; background-position: center;"><span>Yoga</span></a>
+                </div>
+            </section>
+
+            <!-- Regional Gardens Interactive Section -->
+            <section class="section-container map-section">
+                <div class="section-header">
+                    <h3 class="section-title">Regional Gardens</h3>
+                    <a href="region.html" class="view-all" style="font-weight: 600; color: var(--clr-primary);">Explore Map <span class="material-icons-round" style="font-size: 1.1rem; vertical-align: middle;">arrow_forward</span></a>
+                </div>
+                <div class="regions-grid">
+                    <div class="region-card region-himalayan" onclick="window.location.href='region.html'" style="cursor: pointer;">
+                        <span class="region-label">Himalayan</span>
+                    </div>
+                    <div class="region-card region-ghats" onclick="window.location.href='region.html'" style="cursor: pointer;">
+                        <span class="region-label">Western Ghats</span>
+                    </div>
+                    <div class="region-card region-deccan" onclick="window.location.href='region.html'" style="cursor: pointer;">
+                        <span class="region-label">Deccan</span>
+                    </div>
+                    <div class="region-card region-northeast" onclick="window.location.href='region.html'" style="cursor: pointer;">
+                        <span class="region-label">North-East</span>
+                    </div>
+                    <div class="region-card region-coastal" onclick="window.location.href='region.html'" style="cursor: pointer;">
+                        <span class="region-label">Coastal</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Apothecary: Formulations -->
+            <section class="section-container apothecary">
+                <div class="section-header">
+                    <h3 class="section-title">Classical Apothecary</h3>
+                    <a href="formulation.html" class="view-all" style="font-weight: 600; color: var(--clr-primary);">Open Library <span class="material-icons-round" style="font-size: 1.1rem; vertical-align: middle;">arrow_forward</span></a>
+                </div>
+                <div style="background: linear-gradient(rgba(45, 74, 34, 0.85), rgba(45, 74, 34, 0.7)), url('https://images.unsplash.com/photo-1611100511877-bb8db86df314?w=500'); background-size: cover; background-position: center; border-radius: 16px; padding: 24px; color: white; cursor: pointer; box-shadow: 0 8px 24px rgba(45, 74, 34, 0.2);" onclick="window.location.href='formulation.html'">
+                    <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; opacity: 0.8;">Formulation Directory</span>
+                    <h4 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin: 8px 0;">Authentic AYUSH Recipes</h4>
+                    <p style="font-size: 0.9rem; line-height: 1.4; opacity: 0.9; margin-bottom: 16px;">Search proven, classical medicinal preparations by ingredient or specific health condition.</p>
+                    <button style="background: white; color: var(--clr-primary); border: none; padding: 10px 20px; border-radius: 20px; font-weight: 600; font-family: 'Outfit', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 6px;">Browse Medications <span class="material-icons-round" style="font-size: 1rem;">menu_book</span></button>
+                </div>
+            </section>
+
+            <!-- Continue Learning Module -->
+            <section class="section-container learning-section">
+                <div class="section-header">
+                    <h3 class="section-title">Continue Learning</h3>
+                </div>
+                <div class="learning-card">
+                    <div class="learning-icon">
+                        <span class="material-icons-round">menu_book</span>
+                    </div>
+                    <div class="learning-info">
+                        <h4 class="module-title">Basics of Doshas (Vata)</h4>
+                        <p class="module-meta">Module 2 • 15 mins left</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                    <button class="play-btn">
+                        <span class="material-icons-round">play_arrow</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Editorial: Plant of the Week -->
+            <section class="section-container editorial">
+                <div class="section-header">
+                    <h3 class="section-title">Plant of the Week</h3>
+                </div>
+                <div class="editorial-card" style="cursor: pointer;" onclick="window.location.href='plant.html?name=Tulsi&sci=Ocimum%20tenuiflorum&sys=Ayurveda'">
+                    <div class="ed-image tulsi-bg"></div>
+                    <div class="ed-content">
+                        <h4 class="ed-title">Holy Basil (Tulsi)</h4>
+                        <p class="scientific">Ocimum tenuiflorum</p>
+                        <p class="desc">Revered for its medicinal properties, the 'Queen of Herbs' supports respiratory health and boosts natural immunity.</p>
+                        <div class="tags">
+                            <span class="tag">Immunity</span>
+                            <span class="tag">Respiratory</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Bottom padding for nav -->
+            <div class="spacer-bottom"></div>
+        </main>
+
+        <!-- Full Screen Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-header">
+                <div class="search-bar">
+                    <span class="material-icons-round search-icon">search</span>
+                    <input type="text" id="searchInput" placeholder="Search plants, systems, symptoms...">
+                    <button class="close-search" id="closeSearch">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+            </div>
+            <div class="search-body">
+                <h4 class="search-subtitle">Recent Searches</h4>
+                <div class="tags-container">
+                    <span class="search-tag"><span class="material-icons-round small">history</span> Ashwagandha</span>
+                    <span class="search-tag"><span class="material-icons-round small">history</span> Immunity boosters</span>
+                    <span class="search-tag"><span class="material-icons-round small">history</span> Skin care</span>
+                </div>
+                
+                <h4 class="search-subtitle" style="margin-top: 2rem;">Suggested Plants</h4>
+                <ul class="suggestion-list">
+                    <li>
+                        <div class="sugg-icon"><span class="material-icons-round">local_florist</span></div>
+                        <div class="sugg-text">
+                            <strong>Neem</strong>
+                            <span>Azadirachta indica</span>
+                        </div>
+                        <span class="material-icons-round arr">arrow_forward_ios</span>
+                    </li>
+                    <li>
+                        <div class="sugg-icon"><span class="material-icons-round">local_florist</span></div>
+                        <div class="sugg-text">
+                            <strong>Aloe Vera</strong>
+                            <span>Ghritkumari</span>
+                        </div>
+                        <span class="material-icons-round arr">arrow_forward_ios</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sticky Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <span class="material-icons-round">home</span>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="material-icons-round">explore</span>
+                <span>Explore</span>
+            </a>
+            
+            <!-- Center AR Scan FAB -->
+            <a href="ar.html" class="nav-item fab-wrapper">
+                <div class="fab">
+                    <span class="material-icons-round">center_focus_strong</span>
+                </div>
+                <span class="fab-label">AR Scan</span>
+            </a>
+            
+            <a href="journal.html" class="nav-item">
+                <span class="material-icons-round">book</span>
+                <span>Journal</span>
+            </a>
+            <a href="system.html" class="nav-item">
+                <span class="material-icons-round">school</span>
+                <span>Learn</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AR Identify - VanaVaidya</title>
+    <link rel="stylesheet" href="ar.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Live Camera Background -->
+        <div class="camera-layer" id="cameraLayer">
+            <!-- Fallback image shown if camera access is denied -->
+            <div class="camera-fallback" id="cameraFallback"></div>
+            <!-- Video element for live feed -->
+            <video id="cameraFeed" autoplay playsinline muted></video>
+            
+            <!-- Tap to focus indicator (injected via JS based on coordinates) -->
+            <div class="focus-ring" id="focusRing"></div>
+        </div>
+
+        <!-- UI Overlay Layer -->
+        <div class="ui-layer">
+            
+            <!-- Top Controls -->
+            <header class="ar-header">
+                <button class="btn-icon" onclick="window.history.back()" aria-label="Go Back">
+                    <span class="material-icons-round">close</span>
+                </button>
+                <div class="status-badge" id="statusBadge">
+                    <span class="material-icons-round status-icon">center_focus_strong</span>
+                    <span id="statusText">Point at a leaf or flower</span>
+                </div>
+                <button class="btn-icon btn-upload" title="Upload Photo">
+                    <span class="material-icons-round">photo_library</span>
+                </button>
+            </header>
+
+            <!-- Centered Scanner Frame -->
+            <div class="scanner-container">
+                <div class="scanner-frame" id="scannerFrame">
+                    <!-- Corner Brackets -->
+                    <div class="bracket top-left"></div>
+                    <div class="bracket top-right"></div>
+                    <div class="bracket bottom-left"></div>
+                    <div class="bracket bottom-right"></div>
+                    
+                    <!-- Sweeping Scan Line -->
+                    <div class="scan-line hidden" id="scanLine"></div>
+                    
+                    <!-- Analyzing Spinner Overlay -->
+                    <div class="analyzing-overlay hidden" id="analyzingOverlay">
+                        <div class="spinner"></div>
+                        <span>Analyzing structure...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Area: Recent Scans -->
+            <div class="recent-scans-area" id="recentScansArea">
+                <h5 class="history-title">Recent Identifications</h5>
+                <div class="history-scroll">
+                    <div class="history-item">
+                        <img src="images/ashwagandha-1.png" alt="Ashwagandha">
+                        <span>Ashwagandha</span>
+                    </div>
+                    <div class="history-item">
+                        <div class="mock-img aloe"></div>
+                        <span>Aloe Vera</span>
+                    </div>
+                    <div class="history-item">
+                        <div class="mock-img neem"></div>
+                        <span>Neem</span>
+                    </div>
+                </div>
+                <!-- Shutter trigger for manual capture -->
+                <button class="shutter-btn" id="shutterBtn"></button>
+            </div>
+
+        </div> <!-- End UI Layer -->
+
+        <!-- Bottom Sheet (Sliding Result Card) -->
+        <div class="bottom-sheet" id="resultSheet">
+            <div class="sheet-handle"></div>
+            
+            <div class="sheet-content">
+                
+                <!-- Match UI -->
+                <div class="result-state hidden" id="matchState">
+                    <div class="match-header">
+                        <div class="match-info">
+                            <span class="confidence-badge"><span class="material-icons-round">verified</span> 98% Match</span>
+                            <h2>Brahmi</h2>
+                            <p class="scientific">Bacopa monnieri</p>
+                            <span class="system-tag">Ayurveda</span>
+                        </div>
+                        <div class="result-thumbnail brahmi"></div>
+                    </div>
+                    
+                    <div class="quick-facts">
+                        <div class="fact">
+                            <span class="material-icons-round">psychology</span>
+                            <span>Memory Booster</span>
+                        </div>
+                        <div class="fact">
+                            <span class="material-icons-round">self_improvement</span>
+                            <span>Anxiety Relief</span>
+                        </div>
+                        <div class="fact">
+                            <span class="material-icons-round">visibility</span>
+                            <span>Hair & Eye Health</span>
+                        </div>
+                    </div>
+
+                    <div class="sheet-actions">
+                        <button class="btn-primary" onclick="window.location.href='plant.html?name=Brahmi&sci=Bacopa%20monnieri&sys=Ayurveda'">View Full Details</button>
+                        <button class="btn-outline">
+                            <span class="material-icons-round">bookmark_border</span> Save
+                        </button>
+                    </div>
+                    
+                    <a href="#" class="feedback-link">Not correct? Help us improve.</a>
+                </div>
+
+                <!-- No Match UI -->
+                <div class="result-state hidden" id="nomatchState">
+                    <div class="nomatch-content">
+                        <span class="material-icons-round huge-icon">error_outline</span>
+                        <h3>Plant Not Recognized</h3>
+                        <p>We couldn't positively identify this plant in our AYUSH database.</p>
+                        <ul class="tips-list">
+                            <li><span class="material-icons-round">light_mode</span> Ensure good lighting without harsh shadows</li>
+                            <li><span class="material-icons-round">zoom_in</span> Fill the frame with a single clear leaf or flower</li>
+                            <li><span class="material-icons-round">blur_off</span> Tap the screen to focus the camera</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sheet-actions">
+                        <button class="btn-primary" id="btnTryAgain">Try Again</button>
+                        <button class="btn-outline">Upload Photo</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Backdrop for bottom sheet -->
+        <div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
+
+    </div>
+    
+    <script src="ar.js"></script>
+</body>
+</html>

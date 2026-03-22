@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Regional Gardens - VanaVaidya</title>
+    <link rel="stylesheet" href="region.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="region-header">
+            <div class="header-top">
+                <button class="btn-icon" onclick="window.history.back()" aria-label="Go Back">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h1 class="page-title">Biodiversity Zones</h1>
+                <button class="btn-icon">
+                    <span class="material-icons-round">more_vert</span>
+                </button>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="season-toggle">
+                    <button class="season-btn active" data-season="monsoon">Monsoon</button>
+                    <button class="season-btn" data-season="winter">Winter</button>
+                    <button class="season-btn" data-season="summer">Summer</button>
+                </div>
+                
+                <label class="toggle-switch">
+                    <input type="checkbox" id="endemismToggle">
+                    <span class="slider"></span>
+                    <span class="toggle-label">Endemic Only</span>
+                </label>
+            </div>
+            
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <span class="material-icons-round small">yard</span>
+                <span id="globalPlantCount">Viewing 500+ medicinal plants across 7 zones</span>
+            </div>
+        </header>
+
+        <!-- Main Map Area -->
+        <main class="map-area">
+            
+            <!-- Map Container -->
+            <div class="map-wrapper" id="mapWrapper">
+                <!-- Abstract Hand-Drawn Map of India -->
+                <!-- Coordinates are stylized and organic -->
+                <svg viewBox="0 0 1000 1200" class="india-svg-map" id="indiaMap" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Organic paper texture filter -->
+                        <filter id="paperNoise">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+                            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" in="noise" result="coloredNoise" />
+                            <feBlend in="SourceGraphic" in2="coloredNoise" mode="multiply" />
+                        </filter>
+                    </defs>
+
+                    <!-- Himalayan Region -->
+                    <!-- Spans North -> East -->
+                    <path id="zone-himalaya" class="map-zone" fill="#4a7c59" stroke="#2d4a22" d="M400,100 C500,50 600,150 750,250 C800,280 850,300 850,350 C850,400 800,400 750,380 C650,350 550,300 450,350 C350,400 300,300 250,200 C200,100 300,150 400,100 Z" />
+
+                    <!-- Thar Desert -->
+                    <!-- North West -->
+                    <path id="zone-thar" class="map-zone" fill="#e9c46a" stroke="#d4a373" d="M250,200 C300,300 350,400 300,500 C250,600 150,550 150,450 C150,350 100,250 250,200 Z" />
+                    
+                    <!-- North-East Forests -->
+                    <!-- Far East -->
+                    <path id="zone-northeast" class="map-zone" fill="#2d4a22" stroke="#1d2d18" d="M750,380 C800,400 900,350 950,450 C1000,550 900,600 850,550 C800,500 800,500 750,500 C700,500 700,450 750,380 Z" />
+
+                    <!-- Deccan Plateau -->
+                    <!-- Center Mass -->
+                    <path id="zone-deccan" class="map-zone" fill="#d4a373" stroke="#b08155" d="M300,500 C350,400 450,350 550,350 C650,350 750,500 750,600 C750,700 650,850 550,950 C450,850 350,700 300,500 Z" />
+                    
+                    <!-- Western Ghats -->
+                    <!-- South West Edge -->
+                    <path id="zone-ghats" class="map-zone" fill="#1b4332" stroke="#102a20" d="M300,500 C350,700 450,850 500,1050 C450,1100 350,900 250,700 C200,600 250,550 300,500 Z" />
+                    
+                    <!-- Coastal/Mangrove -->
+                    <!-- South East Edge -->
+                    <path id="zone-coastal" class="map-zone" fill="#2a9d8f" stroke="#21867a" d="M750,600 C720,700 650,850 550,950 C500,1050 600,1000 680,850 C750,750 800,650 750,600 Z" />
+                    
+                    <!-- Andaman & Nicobar -->
+                    <g id="zone-andaman" class="map-zone" fill="#e76f51" stroke="#c0563b">
+                        <circle cx="850" cy="850" r="15" />
+                        <circle cx="880" cy="900" r="12" />
+                        <circle cx="890" cy="950" r="18" />
+                        <circle cx="910" cy="1020" r="10" />
+                    </g>
+                    
+                    <!-- Labels (Animated in CSS) -->
+                    <text x="500" y="200" class="zone-label">Himalayas</text>
+                    <text x="200" y="380" class="zone-label">Thar Desert</text>
+                    <text x="850" y="470" class="zone-label">North-East</text>
+                    <text x="500" y="600" class="zone-label">Deccan Plateau</text>
+                    <text x="320" y="750" class="zone-label">Western Ghats</text>
+                    <text x="680" y="800" class="zone-label">Coastal</text>
+                    <text x="910" y="880" class="zone-label">Andaman</text>
+                </svg>
+            </div>
+
+            <!-- Hint Overlay -->
+            <div class="map-hint" id="mapHint">
+                <span class="material-icons-round">touch_app</span>
+                Tap a zone to discover
+            </div>
+            
+            <!-- Slide-Out Panel (Right / Bottom) -->
+            <div class="zone-panel" id="zonePanel">
+                <div class="panel-drag-handle"></div>
+                <button class="btn-icon close-panel" id="btnClosePanel">
+                    <span class="material-icons-round">close</span>
+                </button>
+                
+                <div class="panel-header" id="panelHeader">
+                    <h2 class="panel-title" id="pTitle">Himalayan Region</h2>
+                    <p class="panel-climate" id="pClimate">Sub-alpine & Tundra • High Altitude</p>
+                </div>
+                
+                <div class="panel-content">
+                    <div class="stats-row">
+                        <div class="s-box">
+                            <span class="material-icons-round">local_florist</span>
+                            <strong id="pCount">120+</strong>
+                            <small>Plants</small>
+                        </div>
+                        <div class="s-box">
+                            <span class="material-icons-round">verified</span>
+                            <strong id="pEndemic">45</strong>
+                            <small>Endemic</small>
+                        </div>
+                    </div>
+                    
+                    <h3 class="list-title">Key Medicinal Flora</h3>
+                    <ul class="flora-list" id="floraList">
+                        <!-- Injected via JS -->
+                    </ul>
+                </div>
+                
+                <div class="panel-footer">
+                    <button class="btn-primary-action w-100" id="btnExploreZone">
+                        Explore <span id="pBtnName">Himalayan</span> Garden
+                        <span class="material-icons-round">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+    <script src="region.js"></script>
+</body>
+</html>

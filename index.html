@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VanaVaidya – Virtual Herbal Garden</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Organic Noise Texture -->
+        <div class="noise-overlay"></div>
+        
+        <!-- Ambient Glowing Background Bubbles -->
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+
+        <!-- Top Bar with Language and Skip -->
+        <header class="top-nav">
+            <div class="lang-selector">
+                <span class="material-icons-round">language</span>
+                <select id="language" aria-label="Select Language">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="ur">اردو</option>
+                    <option value="te">Telugu</option>
+                </select>
+                <span class="material-icons-round dropdown-icon">expand_more</span>
+            </div>
+            <button class="btn-skip" id="btn-skip">Skip</button>
+        </header>
+
+        <main class="main-content">
+            <!-- Animated Hero Visual -->
+            <div class="hero-section">
+                <div class="botanical-art">
+                    <!-- SVG illustration of medicinal plant structure -->
+                    <svg viewBox="0 0 200 200" class="plant-svg" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#8ab17d" />
+                                <stop offset="100%" stop-color="#2d4a22" />
+                            </linearGradient>
+                            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#b5c99a" />
+                                <stop offset="100%" stop-color="#416828" />
+                            </linearGradient>
+                            <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fbfae1" />
+                                <stop offset="100%" stop-color="#e9c46a" />
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        
+                        <!-- Roots -->
+                        <path class="root r1" d="M100,160 Q80,180 60,195" fill="none" stroke="#7f5539" stroke-width="2" stroke-linecap="round" />
+                        <path class="root r2" d="M100,160 Q120,175 135,190" fill="none" stroke="#7f5539" stroke-width="2" stroke-linecap="round" />
+                        <path class="root r3" d="M100,160 Q105,185 102,198" fill="none" stroke="#7f5539" stroke-width="2.5" stroke-linecap="round" />
+                        <path class="root r4" d="M90,170 Q75,185 80,200" fill="none" stroke="#9c6644" stroke-width="1.5" stroke-linecap="round" />
+
+                        <!-- Main Stem -->
+                        <path class="stem" d="M100,160 Q95,100 100,40" fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round" />
+                        
+                        <!-- Leaves -->
+                        <path class="leaf l1" d="M100,130 C70,130 50,105 50,105 C50,105 80,95 100,130 Z" fill="url(#leafGrad)" />
+                        <path class="leaf l2" d="M98,95 C130,90 145,60 145,60 C145,60 115,55 98,95 Z" fill="url(#leafGrad)" />
+                        <path class="leaf l3" d="M99,65 C80,60 65,40 65,40 C65,40 90,30 99,65 Z" fill="url(#leafGrad)" opacity="0.9" />
+                        
+                        <!-- Sparkles/Spores -->
+                        <circle class="spore s1" cx="60" cy="80" r="2" fill="#e9c46a" filter="url(#glow)"/>
+                        <circle class="spore s2" cx="130" cy="110" r="1.5" fill="#e9c46a" filter="url(#glow)"/>
+                        <circle class="spore s3" cx="110" cy="30" r="2.5" fill="#e9c46a" filter="url(#glow)"/>
+                        <circle class="spore s4" cx="80" cy="50" r="1" fill="#e9c46a" filter="url(#glow)"/>
+
+                        <!-- Flower/Petals -->
+                        <g class="flower">
+                            <path class="petal p1" d="M100,40 C85,25 90,10 100,5 C110,10 115,25 100,40 Z" fill="url(#petalGrad)" />
+                            <path class="petal p2" d="M100,40 C115,35 125,25 120,15 C110,15 105,25 100,40 Z" fill="url(#petalGrad)" />
+                            <path class="petal p3" d="M100,40 C85,35 75,25 80,15 C90,15 95,25 100,40 Z" fill="url(#petalGrad)" />
+                            <circle class="stamen" cx="100" cy="35" r="4" fill="#f4a261" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Branding -->
+            <div class="branding-section">
+                <h1 class="app-title">VanaVaidya</h1>
+                <h2 class="app-subtitle">Virtual Herbal Garden</h2>
+                <div class="divider">
+                    <span class="leaf-icon">❦</span>
+                </div>
+                <p class="tagline">5000 years of healing wisdom, rediscovered</p>
+            </div>
+
+            <!-- Swipeable Carousel -->
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <div class="icon-box">
+                            <span class="material-icons-round">travel_explore</span>
+                        </div>
+                        <p class="slide-text">Explore <strong>500+ medicinal plants</strong> across India's diverse biodiversity zones</p>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <div class="icon-box">
+                            <span class="material-icons-round">auto_stories</span>
+                        </div>
+                        <p class="slide-text">Learn from 5 AYUSH traditions — <strong>Ayurveda, Siddha, Unani & more</strong></p>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <div class="icon-box">
+                            <span class="material-icons-round">workspace_premium</span>
+                        </div>
+                        <p class="slide-text">Identify plants, build your own <strong>herbal journal</strong>, and earn badges</p>
+                    </div>
+                </div>
+                
+                <!-- Pagination Indicators -->
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Actions -->
+        <footer class="bottom-actions">
+            <button class="btn-primary">
+                Get Started
+                <span class="material-icons-round">arrow_forward</span>
+            </button>
+            <a href="#" class="link-secondary">I'm a practitioner</a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

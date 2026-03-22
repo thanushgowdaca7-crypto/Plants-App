@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Profile & Settings - VanaVaidya</title>
+    <link rel="stylesheet" href="home.css"> <!-- Fallback for layout vars and bottom nav -->
+    <link rel="stylesheet" href="profile.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container app-bg">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-row">
+                <button class="btn-icon" onclick="window.location.href='home.html'" aria-label="Go Back">
+                    <span class="material-icons-round">home</span>
+                </button>
+                <h1 class="page-title">Profile & Settings</h1>
+                <button class="btn-icon">
+                    <span class="material-icons-round">share</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-scroll" style="padding-bottom: 120px;">
+            
+            <!-- Profile Identity -->
+            <section class="profile-card">
+                <div class="pc-top">
+                    <!-- Avatar -->
+                    <div class="pc-avatar">
+                        <span class="botanical-initial" id="displayInitial">A</span>
+                    </div>
+                    <!-- Info -->
+                    <div class="pc-info">
+                        <h2 id="displayName">Ananya V.</h2>
+                        <p class="join-date" id="displayBio">Explorer since Feb 2024</p>
+                        <!-- Verified Practitioner Badge -->
+                        <div class="practitioner-badge">
+                            <span class="material-icons-round">verified_user</span>
+                            AYUSH Certified Practitioner
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-edit-profile" id="btnEditProfile">Edit Profile</button>
+                
+                <!-- Stats Row -->
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <strong>42</strong>
+                        <span>Plants Saved</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>8</strong>
+                        <span>Modules</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>14🔥</strong>
+                        <span>Day Streak</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>5</strong>
+                        <span>Badges</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Badges Shelf -->
+            <section class="settings-section">
+                <div class="ss-header">
+                    <h3>Achievement Badges</h3>
+                    <a href="#" class="ss-link">View All</a>
+                </div>
+                <div class="badges-shelf">
+                    <!-- Earned -->
+                    <div class="badge-item earned">
+                        <div class="b-medallion" style="background: #eef7fc; color: #007bb5; border-color: #007bb5;"><span class="material-icons-round">emoji_nature</span></div>
+                        <p>Herb Apprentice</p>
+                    </div>
+                    <div class="badge-item earned">
+                        <div class="b-medallion" style="background: #fdf3de; color: #d4a373; border-color: #d4a373;"><span class="material-icons-round">menu_book</span></div>
+                        <p>Siddha Scholar</p>
+                    </div>
+                    <div class="badge-item earned">
+                        <div class="b-medallion" style="background: #e6eedb; color: #2d4a22; border-color: #2d4a22;"><span class="material-icons-round">local_fire_department</span></div>
+                        <p>7-Day Streak</p>
+                    </div>
+                    <!-- Locked -->
+                    <div class="badge-item locked">
+                        <div class="b-medallion"><span class="material-icons-round">lock</span></div>
+                        <p>Master Forager</p>
+                        <small>Identify 500 Plants</small>
+                    </div>
+                    <div class="badge-item locked">
+                        <div class="b-medallion"><span class="material-icons-round">lock</span></div>
+                        <p>Alchemist</p>
+                        <small>Save 20 Formulations</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personalization Settings -->
+            <section class="settings-section">
+                <div class="ss-header">
+                    <h3>Personalization</h3>
+                </div>
+                <div class="settings-card">
+                    <!-- Preferred System -->
+                    <div class="setting-row">
+                        <div class="s-icon"><span class="material-icons-round">psychology</span></div>
+                        <div class="s-text">
+                            <h4>Preferred AYUSH System</h4>
+                            <p>Tailors your home dashboard</p>
+                        </div>
+                        <div class="s-control">
+                            <select class="s-dropdown" id="sysPref">
+                                <option value="ayurveda" selected>Ayurveda</option>
+                                <option value="siddha">Siddha</option>
+                                <option value="unani">Unani</option>
+                                <option value="yoga">Yoga & Naturopathy</option>
+                                <option value="homeopathy">Homeopathy</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="s-divider"></div>
+                    <!-- Language -->
+                    <div class="setting-row">
+                        <div class="s-icon"><span class="material-icons-round">language</span></div>
+                        <div class="s-text">
+                            <h4>Language</h4>
+                        </div>
+                        <div class="s-control">
+                            <select class="s-dropdown" id="langPref">
+                                <option value="en" selected>English</option>
+                                <option value="hi">हिंदी (Hindi)</option>
+                                <option value="ta">தமிழ் (Tamil)</option>
+                                <option value="ur">اردو (Urdu)</option>
+                                <option value="te">తెలుగు (Telugu)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="s-divider"></div>
+                    <!-- Units -->
+                    <div class="setting-row">
+                        <div class="s-icon"><span class="material-icons-round">straighten</span></div>
+                        <div class="s-text">
+                            <h4>Measurement Units</h4>
+                        </div>
+                        <div class="s-control">
+                            <select class="s-dropdown" id="unitPref">
+                                <option value="metric" selected>Metric (g, ml)</option>
+                                <option value="traditional">Traditional (Tola, Ratti)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notifications -->
+            <section class="settings-section">
+                <div class="ss-header">
+                    <h3>Notifications</h3>
+                </div>
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div class="s-icon"><span class="material-icons-round">park</span></div>
+                        <div class="s-text">
+                            <h4>Plant of the Day</h4>
+                            <p>Daily botanical discoveries</p>
+                        </div>
+                        <div class="s-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="s-divider"></div>
+                    <div class="setting-row">
+                        <div class="s-icon"><span class="material-icons-round">school</span></div>
+                        <div class="s-text">
+                            <h4>Learning Reminders</h4>
+                            <p>Keep your study streak alive</p>
+                        </div>
+                        <div class="s-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="s-divider"></div>
+                    <div class="setting-row">
+                        <div class="s-icon"><span class="material-icons-round">science</span></div>
+                        <div class="s-text">
+                            <h4>New Research Alerts</h4>
+                            <p>Clinical trials & evidence updates</p>
+                        </div>
+                        <div class="s-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Account & Privacy -->
+            <section class="settings-section">
+                <div class="ss-header">
+                    <h3>Account & Data</h3>
+                </div>
+                <div class="settings-card">
+                    <div class="setting-row action-row">
+                        <div class="s-icon"><span class="material-icons-round">how_to_reg</span></div>
+                        <div class="s-text">
+                            <h4>Sync Practitioner Registry</h4>
+                            <p>Verify license via AYUSH API</p>
+                        </div>
+                        <div class="s-control"><span class="material-icons-round arr">chevron_right</span></div>
+                    </div>
+                    <div class="s-divider"></div>
+                    <div class="setting-row action-row">
+                        <div class="s-icon"><span class="material-icons-round">import_export</span></div>
+                        <div class="s-text">
+                            <h4>Export Data</h4>
+                            <p>Download Journal & Progress (.PDF/.CSV)</p>
+                        </div>
+                        <div class="s-control"><span class="material-icons-round arr">chevron_right</span></div>
+                    </div>
+                    <div class="s-divider"></div>
+                    <div class="setting-row">
+                        <div class="s-icon"><span class="material-icons-round">privacy_tip</span></div>
+                        <div class="s-text">
+                            <h4>Anonymous Usage Analytics</h4>
+                            <p>Help improve VanaVaidya globally</p>
+                        </div>
+                        <div class="s-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Actions -->
+            <div class="profile-footer">
+                <div class="rate-prompt">
+                    <span class="material-icons-round" style="color: var(--clr-accent);">star_rate</span>
+                    <span>Love learning? <strong>Rate VanaVaidya</strong></span>
+                </div>
+                <button class="btn-signout" id="btnSignout">Sign Out</button>
+                <div class="version-label">VanaVaidya Version 2.4.1 (Build 8902)</div>
+            </div>
+            
+            <!-- Edit Profile Bottom Sheet -->
+            <div class="bottom-sheet-overlay" id="editSheetOverlay"></div>
+            <div class="bottom-sheet" id="editSheet">
+                <div class="sheet-handle"></div>
+                <div class="sheet-header">
+                    <h3>Edit Profile</h3>
+                    <button class="btn-icon" id="btnCloseEditSheet"><span class="material-icons-round">close</span></button>
+                </div>
+                <div class="sheet-content">
+                    <div class="form-group">
+                        <label>Display Name</label>
+                        <input type="text" id="editNameInput" placeholder="Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Bio / Tagline</label>
+                        <input type="text" id="editBioInput" placeholder="Explorer since...">
+                    </div>
+                    <button class="btn-primary-action w-100" id="btnSaveProfile">Save Profile</button>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+    <script src="profile.js"></script>
+</body>
+</html>

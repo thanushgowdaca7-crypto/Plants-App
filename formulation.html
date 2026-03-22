@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Formulation Library - VanaVaidya</title>
+    <link rel="stylesheet" href="home.css"> <!-- Fallback for layout vars -->
+    <link rel="stylesheet" href="formulation.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container app-bg">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-row">
+                <button class="btn-icon" onclick="window.history.back()" aria-label="Go Back">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h1 class="page-title">Formulation Library</h1>
+                <button class="btn-icon">
+                    <span class="material-icons-round">bookmark_border</span>
+                </button>
+            </div>
+            
+            <!-- Disclaimer Banner -->
+            <div class="disclaimer-banner">
+                <span class="material-icons-round">info</span>
+                <p>For educational purposes only. Always consult a qualified AYUSH practitioner before use.</p>
+            </div>
+        </header>
+
+        <!-- Search & Filters -->
+        <section class="filter-section">
+            <div class="search-wrap double-search">
+                <div class="search-input-box">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" id="conditionSearch" placeholder="Search condition (e.g. Arthritis)">
+                </div>
+                <div class="search-input-box">
+                    <span class="material-icons-round">eco</span>
+                    <input type="text" id="ingredientSearch" placeholder="Search ingredient (e.g. Ashwagandha)">
+                </div>
+            </div>
+            
+            <div class="verified-filters" id="verificationPills">
+                <span class="ver-pill" data-ver="AYUSH Ministry">AYUSH Ministry</span>
+                <span class="ver-pill" data-ver="Pharmacopoeia">Pharmacopoeia</span>
+                <span class="ver-pill" data-ver="Research study">Evidence-Backed</span>
+            </div>
+        </section>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs-wrapper">
+            <div class="category-tabs" id="categoryTabs">
+                <button class="cat-tab active" data-cat="All">All</button>
+                <button class="cat-tab" data-cat="Churna">Churna</button>
+                <button class="cat-tab" data-cat="Kwath">Kwath</button>
+                <button class="cat-tab" data-cat="Asava">Asava/Arista</button>
+                <button class="cat-tab" data-cat="Ghrita">Ghrita</button>
+                <button class="cat-tab" data-cat="Taila">Taila</button>
+                <button class="cat-tab" data-cat="Arq">Arq</button>
+                <button class="cat-tab" data-cat="Bhasma">Bhasma</button>
+                <button class="cat-tab" data-cat="Homeo">Homeopathy</button>
+            </div>
+        </div>
+
+        <main class="main-scroll">
+            
+            <!-- Count and Sort -->
+            <div class="results-header">
+                <span class="res-count" id="resCount">Loading formulations...</span>
+                <button class="btn-sort"><span class="material-icons-round small">sort</span> Sort A-Z</button>
+            </div>
+
+            <!-- Formulation Cards Grid/List -->
+            <div class="formulation-list" id="formulationList">
+                <!-- Injected via formulation.js -->
+            </div>
+            
+            <!-- Bottom spacing -->
+            <div class="bot-space"></div>
+        </main>
+        
+        <!-- Sticky Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <span class="material-icons-round">home</span>
+                <span>Home</span>
+            </a>
+            <a href="explore.html" class="nav-item">
+                <span class="material-icons-round">explore</span>
+                <span>Explore</span>
+            </a>
+            <a href="ar.html" class="nav-item fab-wrapper">
+                <div class="fab">
+                    <span class="material-icons-round">center_focus_strong</span>
+                </div>
+                <span class="fab-label">AR Scan</span>
+            </a>
+            <a href="journal.html" class="nav-item">
+                <span class="material-icons-round">book</span>
+                <span>Journal</span>
+            </a>
+            <a href="system.html" class="nav-item">
+                <span class="material-icons-round">school</span>
+                <span>Learn</span>
+            </a>
+        </nav>
+    </div>
+    
+    <script src="formulation.js"></script>
+</body>
+</html>
